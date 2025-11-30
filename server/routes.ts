@@ -30,16 +30,13 @@ export async function registerRoutes(
       res.json(formattedShows);
     } catch (error) {
       console.error("Error fetching shows:", error);
-      res.status(500).json({ error: "Failed to fetch shows" });
+      res.status(500).json({ error: `Failed to fetch shows: ${error instanceof Error ? error.message : 'Unknown error'}` });
     }
   });
 
   app.get("/api/shows/:id", async (req, res) => {
     try {
       const show = await getShowById(req.params.id);
-      if (!show) {
-        return res.status(404).json({ error: "Show not found" });
-      }
       res.json({
         id: show.id,
         name: show.name,
@@ -53,7 +50,7 @@ export async function registerRoutes(
       });
     } catch (error) {
       console.error("Error fetching show:", error);
-      res.status(500).json({ error: "Failed to fetch show" });
+      res.status(404).json({ error: `Failed to fetch show: ${error instanceof Error ? error.message : 'Unknown error'}` });
     }
   });
 
@@ -71,7 +68,7 @@ export async function registerRoutes(
       res.json(formattedSeats);
     } catch (error) {
       console.error("Error fetching seats:", error);
-      res.status(500).json({ error: "Failed to fetch seats" });
+      res.status(500).json({ error: `Failed to fetch seats: ${error instanceof Error ? error.message : 'Unknown error'}` });
     }
   });
 
@@ -110,16 +107,13 @@ export async function registerRoutes(
       });
     } catch (error) {
       console.error("Error creating booking:", error);
-      res.status(500).json({ error: "Failed to create booking" });
+      res.status(500).json({ error: `Failed to create booking: ${error instanceof Error ? error.message : 'Unknown error'}` });
     }
   });
 
   app.get("/api/bookings/:id", async (req, res) => {
     try {
       const booking = await getBookingById(req.params.id);
-      if (!booking) {
-        return res.status(404).json({ error: "Booking not found" });
-      }
       res.json({
         id: booking.id,
         showId: booking.show_id,
@@ -134,7 +128,7 @@ export async function registerRoutes(
       });
     } catch (error) {
       console.error("Error fetching booking:", error);
-      res.status(500).json({ error: "Failed to fetch booking" });
+      res.status(404).json({ error: `Failed to fetch booking: ${error instanceof Error ? error.message : 'Unknown error'}` });
     }
   });
 
