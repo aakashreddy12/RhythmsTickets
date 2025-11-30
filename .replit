@@ -14,6 +14,10 @@ run = ["npm", "run", "start"]
 localPort = 5000
 externalPort = 80
 
+[[ports]]
+localPort = 35389
+externalPort = 3001
+
 [env]
 PORT = "5000"
 
@@ -37,3 +41,11 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_URL = "https://sgcvwvllkricjrmcklbj.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNnY3Z3dmxsa3JpY2pybWNrbGJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0NjIzMzYsImV4cCI6MjA4MDAzODMzNn0.yFDczKwTMky4Q7O70rJTpSJo3sTT83I0y81rFWgJEGo"
+SUPABASE_URL = "https://sgcvwvllkricjrmcklbj.supabase.co"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNnY3Z3dmxsa3JpY2pybWNrbGJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0NjIzMzYsImV4cCI6MjA4MDAzODMzNn0.yFDczKwTMky4Q7O70rJTpSJo3sTT83I0y81rFWgJEGo"

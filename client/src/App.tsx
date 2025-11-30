@@ -3,14 +3,27 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import Home from "@/pages/home";
+import Shows from "@/pages/shows";
+import SeatSelection from "@/pages/seat-selection";
+import Checkout from "@/pages/checkout";
+import Ticket from "@/pages/ticket";
+import EventInfo from "@/pages/event-info";
+import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      <Route path="/shows" component={Shows} />
+      <Route path="/shows/:showId/seats" component={SeatSelection} />
+      <Route path="/checkout/:showId" component={Checkout} />
+      <Route path="/ticket/:bookingId" component={Ticket} />
+      <Route path="/event-info" component={EventInfo} />
+      <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -20,8 +33,14 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <div className="min-h-screen bg-background flex flex-col">
+          <Navigation />
+          <main className="flex-1">
+            <Router />
+          </main>
+          <Footer />
+        </div>
         <Toaster />
-        <Router />
       </TooltipProvider>
     </QueryClientProvider>
   );
