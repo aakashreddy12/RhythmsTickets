@@ -1,0 +1,88 @@
+Build a fully responsive, premium-quality ticket booking website for the event “70MM – Short Film Contest,” conducted by Rhythms, the official cultural club of GRIET.
+
+Use the exact color theme, style, and visual feel of the provided Rhythms logo:
+- Black background base
+- Gold, metallic gold, and warm highlights
+- Soft glow effects
+- Elegant, cinematic, premium look
+
+The overall UI should look modern, classy, and inspired by platforms like BookMyShow and Netflix but with a black–gold signature aesthetic.
+
+–––––––––––––––––––––––––––
+SECTIONS / PAGES REQUIRED
+–––––––––––––––––––––––––––
+
+1. **Homepage**
+   - Hero section with a cinematic spotlight effect.
+   - Title: “70MM – Short Film Contest”
+   - Subtitle: “Presented by Rhythms, The Official Cultural Club of GRIET”
+   - “Book Tickets” primary button (gold accent)
+   - “About Event” secondary button
+   - Add smooth glassmorphism or soft-light glow.
+
+2. **Shows & Ticket Booking Page**
+   - Display 3 show cards (Show 1, Show 2, Show 3)
+   - Each card must include:
+        • Date & Time  
+        • Price  
+        • Available seats  
+        • “Book Now” button  
+   - Card theme must be black with gold borders + subtle inner glow.
+
+3. **Seat Selection Interface**
+   - Modern seat layout similar to BookMyShow.
+   - Real-time seat availability integrated with Supabase.
+   - Selected seats glow gold.
+   - Total price auto-updates.
+   - “Proceed to Pay” button.
+
+4. **Checkout Page**
+   - User details form (name, email, phone)
+   - Order summary panel with gold borders
+   - Confirmation button
+   - After payment, show a ticket page with:
+       • QR code  
+       • Seat numbers  
+       • Show details  
+       • Black–gold ticket card design  
+
+5. **Event Info Page**
+   - History and purpose of Rhythms club
+   - Info about 70MM contest
+   - Text sections in gold typography on a black, soft-gradient background.
+
+6. **Navigation Bar**
+   - Use the Rhythms logo on the left (black–gold)
+   - Menu items: Home, Shows, Event Info, Contact
+   - Sticky nav with gold hover animations.
+
+7. **Footer**
+   - Social media icons in gold
+   - Contact details for Rhythms
+   - GRIET address
+   - Black base + gold thin borders
+
+–––––––––––––––––––––––––––
+SUPABASE BACKEND REQUIREMENTS
+–––––––––––––––––––––––––––
+Use Supabase for:
+- Fetching show details
+- Storing seat availability
+- Real-time seat updates
+- Creating bookings + storing customer data
+- Optional: Supabase Auth for login
+
+Provide placeholder API calls and data models that I can later connect manually.
+
+–––––––––––––––––––––––––––
+DESIGN GUIDELINES
+–––––––––––––––––––––––––––
+- Black + Gold = Primary theme (matching the Rhythms logo)
+- Minimal, elegant, metallic gold accents
+- Cinematic gradients and spotlight glows
+- Rounded, modern UI cards
+- High-contrast typography
+- Clean animations (fade, slide, glow)
+- Fully responsive (mobile-first)
+
+Generate the entire website UI with this theme, including all pages, components, and structured layout suitable for a complete ticket booking system.
