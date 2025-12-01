@@ -165,20 +165,6 @@ export async function createBooking(booking: Omit<Booking, 'id' | 'booking_date'
     throw new Error(`Failed to update seat status: ${seatError.message}`);
   }
 
-  // Update available seats count in shows table
-  const { error: updateShowError } = await supabase.rpc('decrement_available_seats', {
-    show_id: booking.show_id,
-    decrement_by: booking.seats.length,
-  }).catch(() => {
-    // If RPC doesn't exist, manually update
-    return supabase
-      .from('shows')
-      .update({
-        available_seats: supabase.rpc('available_seats', { id: booking.show_id })
-      })
-      .eq('id', booking.show_id);
-  });
-
   return newBooking;
 }
 
@@ -209,17 +195,4 @@ export async function getBookingById(id: string): Promise<Booking> {
     status: data.status,
     qr_code: data.qr_code,
   };
-}
-
-export async function updateAvailableSeats(showId: string, seatsBooked: number): Promise<void> {
-  const { error } = await supabase
-    .from('shows')
-    .update({ 
-      available_seats: supabase.rpc('get_available_seats_count', { p_show_id: showId })
-    })
-    .eq('id', showId);
-
-  if (error) {
-    console.error('Warning: Could not update available seats:', error.message);
-  }
 }
